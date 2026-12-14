@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Enter The Password</title>
+        <meta charset="utf-8">
+        <style>
+            *{
+                padding: 0;
+                margin: 0;
+            }
+            body{
+                background-color: rgb(35, 35, 35);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+
+            }
+            .inputcon{
+                width: 400px;
+                height: 350px;
+                border: 1px solid black;
+                border-radius: 15px;
+                background-image: radial-gradient(circle,rgb(0, 39, 50),rgb(0, 0, 0));
+                position: relative;
+                animation: move 10s linear forwards infinite;
+                background-size: 200% 200%;
+                font-family: monospace;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-align: center;
+                padding: 10px 0px;
+                text-shadow: 2px 2px 2px rgb(64, 255, 0);
+            }
+            .inputcon::before{
+                content: "";
+                inset: -3px;
+                background-image: linear-gradient(to left,rgb(0, 112, 0),rgb(1, 1, 131),rgb(143, 0, 0));
+                filter: blur(10px);
+                display: flex;
+                position: absolute;
+                z-index: -1;
+                background-size: 700%;
+                animation: glow 6s linear forwards infinite;
+            }
+            @keyframes move{
+                0%{
+                    background-position: 0% 0%;
+                }
+                25%{
+                    background-position: 75% 0%;
+                }
+                50%{
+                    background-position: 0% 75%;
+                }
+                75%{
+                    background-position: 75% 85%;
+                }
+                100%{
+                    background-position: 0% 0%;
+                }
+            }
+            @keyframes glow{
+                0%{
+                    background-position: 0% 50%;
+                }
+                50%{
+                    background-position: 100% 50%;
+                }
+                100%{
+                    background-position: 0% 50%;
+                }
+            }
+            .inputn{
+                width: 20px;
+                height: 30px;
+                border-radius: 15px;
+                border: none;
+                padding: 10px;
+                margin: 20px 0px;
+                margin-top: 120px;
+            }
+            .tick{
+                font-size: 150px;
+                position: relative;
+                text-shadow: none;
+                color: transparent;
+                -webkit-text-stroke: 2px rgb(130, 255, 108);
+                opacity: 0;
+                bottom: 130px;
+            }
+            .tick::before{
+                position: absolute;
+                display: inline-block;
+                color: lime;
+                width: 0%;
+                height: 100%;
+                content: attr(data-text);
+                overflow: hidden;
+                white-space: nowrap;
+            }
+            @keyframes fill{
+                0%{
+                    width: 0%;
+                }
+                100%{
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="inputcon">
+            <h1>Enter The Password</h1>
+            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in1">
+            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in2">
+            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in3">
+            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in4">
+            <div class="cir">
+                <span class="tick" data-text="&#10003;">&#10003;</span>
+            </div>
+        </div>
+        <script>
+    const inputs = document.querySelectorAll(".inputn"); 
+
+    inputs.forEach((box, index) => { 
+        
+        box.addEventListener('input', () => {
+            if (box.value.length > 1) {
+                box.value = box.value.slice(0, 1);
+            }
+            if (box.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        box.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && box.value === '' && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+        </script>
+    </body>
+</html>
