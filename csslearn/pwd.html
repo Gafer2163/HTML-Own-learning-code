@@ -28,7 +28,7 @@
                 font-family: monospace;
                 align-items: center;
                 justify-content: center;
-                color: white;
+                color: rgb(255, 255, 255);
                 text-align: center;
                 padding: 10px 0px;
                 text-shadow: 2px 2px 2px rgb(64, 255, 0);
@@ -87,8 +87,7 @@
                 text-shadow: none;
                 color: transparent;
                 -webkit-text-stroke: 2px rgb(130, 255, 108);
-                opacity: 0;
-                bottom: 130px;
+                opacity: 1;
             }
             .tick::before{
                 position: absolute;
@@ -100,6 +99,19 @@
                 overflow: hidden;
                 white-space: nowrap;
             }
+            .cir{
+                border: 3px solid lime;
+                opacity: 0;
+                position: relative;
+                bottom: 145px;
+                width: fit-content;
+                padding: 20px 60px ;
+                height: fit-content;
+                border-radius: 314.15926535px;
+                left: 95px;
+                transition-duration:0.8s ;
+                pointer-events: none;
+            }
             @keyframes fill{
                 0%{
                     width: 0%;
@@ -108,22 +120,39 @@
                     width: 100%;
                 }
             }
+            input[type="number"]::-webkit-inner-spin-button,
+            input[type="number"]::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+            .inputs:has(input:nth-child(1):valid):has(input:nth-child(2):valid):has(input:nth-child(3):valid):has(input:nth-child(4):valid) ~ .cir .tick::before {
+                animation: fill 1.2s ease forwards 0.3s; 
+            }
+            .inputs:has(input:nth-child(1):valid):has(input:nth-child(2):valid):has(input:nth-child(3):valid):has(input:nth-child(4):valid) ~ .cir {
+                opacity: 1;
+            }
+            .inputs:has(input:nth-child(1):valid):has(input:nth-child(2):valid):has(input:nth-child(3):valid):has(input:nth-child(4):valid) {
+                opacity: 0;
+                pointer-events: none;
+            }
         </style>
     </head>
     <body>
         <div class="inputcon">
             <h1>Enter The Password</h1>
-            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in1">
-            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in2">
-            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in3">
-            <input type="number" min="0" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in4">
+            <div class="inputs">
+            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in1" required>
+            <input type="number" min="7" max="7" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in2" required>
+            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in3" required>
+            <input type="number" min="9" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in4" required>
+            </div>
             <div class="cir">
                 <span class="tick" data-text="&#10003;">&#10003;</span>
             </div>
         </div>
         <script>
     const inputs = document.querySelectorAll(".inputn"); 
-
+    inputs[0].focus()
     inputs.forEach((box, index) => { 
         
         box.addEventListener('input', () => {
