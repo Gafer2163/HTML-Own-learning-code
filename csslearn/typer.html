@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Typewriter</title>
+        <meta charset="utf-8">
+        <style>
+            *{
+                padding:0;
+                margin: 0;
+            }
+            body{
+                position: relative;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                background-color: black;
+                color: white;
+                font-family: monospace;
+            }
+            .typew{
+                position: relative;
+                top: 45vh;
+                scale: 5;
+                width: 0;
+                left: 80vh;
+                overflow: hidden;
+                white-space: nowrap;
+                border-right: 2px solid white;
+                opacity: 0;
+            }
+            @keyframes typing{
+                to {width: 12ch;}
+            }
+            @keyframes blink{
+                50%{
+                    border-color: transparent;
+                }
+            }
+            #stb{
+                position: relative;
+                top: 50vh;
+                scale: 5;
+                background-color: beige;
+                width: max-content;
+                border-radius: 5px;
+                color: rgb(0, 118, 118);
+                left: 80vh;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="stb" onclick="handlec()">Start!</div>
+        <h1 class="typew" id="textcon">Hello World!</h1>
+        <script>
+            const btn=document.getElementById("stb")
+            const text=document.getElementById("textcon")
+            function handlec(){
+                btn.textContent="";
+                text.style.opacity=1;
+                text.style.animation="typing 2.5s steps(12,end) forwards,blink 1.35s step-end infinite ";
+            }
+        </script>
+    </body>
+</html>
