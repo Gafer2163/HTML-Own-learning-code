@@ -4,6 +4,12 @@
         <title>Enter The Password</title>
         <meta charset="utf-8">
         <style>
+            @keyframes fadein{
+                to{
+                    opacity: 1;
+                    transform: translateY();
+                }
+            }
             *{
                 padding: 0;
                 margin: 0;
@@ -80,6 +86,9 @@
                 padding: 10px;
                 margin: 20px 0px;
                 margin-top: 120px;
+                opacity: 0;
+                animation: fadein 0.8s ease forwards;
+                animation-delay: calc(var(--delay)*0.1s);
             }
             .tick{
                 font-size: 150px;
@@ -141,10 +150,10 @@
         <div class="inputcon">
             <h1>Enter The Password</h1>
             <div class="inputs">
-            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in1" required>
-            <input type="number" min="7" max="7" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in2" required>
-            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in3" required>
-            <input type="number" min="9" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in4" required>
+            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in1" required style="--delay:0">
+            <input type="number" min="7" max="7" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in2" required style="--delay:1">
+            <input type="number" min="6" max="6" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in3" required style="--delay:2">
+            <input type="number" min="9" max="9" oninput="if (this.value.length > 1) this.value = this.value.slice(0, 1);" class="inputn" id="in4" required style="--delay:3">
             </div>
             <div class="cir">
                 <span class="tick" data-text="&#10003;">&#10003;</span>

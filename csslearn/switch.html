@@ -3,20 +3,39 @@
     <title>Switch</title>
     <meta charset="utf-8">
     <style>
+        @property --li-col-st {
+            syntax: '<color>';
+            inherits: false;
+            initial-value: rgb(29, 0, 132);
+        }
+        @property --li-col-en {
+            syntax: '<color>';
+            inherits: false;
+            initial-value: rgb(77, 0, 170);
+        }
+        @property --sw-bor {
+            syntax: '<color>';
+            inherits: false;
+            initial-value: rgba(128, 0, 128, 0.143);
+        }
         *{
             padding: 0;
             margin: 0;
         }
         .switch{
+            --sw-bor:rgba(128, 0, 128, 0.143);
+            --li-col-st:rgb(29, 0, 132);
+            --li-col-en:rgb(77, 0, 170);
             position: relative;
             width: 100px;
             height: 50px;
-            background-image: linear-gradient(to bottom,rgb(29, 0, 132),rgb(77, 0, 170));
+            background-image: linear-gradient(to bottom,var(--li-col-st),var(--li-col-en));
             border-radius: 25px;
             top:250px;
             left:40%;
-            border: 1px solid rgba(128, 0, 128, 0.143);
+            border: 1px solid var(--sw-bor);
             transition-duration:1s ;
+            transition: --li-col-st 0.6s,--li-col-en 0.6s, --sw-bor 0.6s;
         }
         .btn{
             position: relative;
@@ -142,14 +161,17 @@
             left:-20px;
         }
         .switch:has(.btn:checked){
+            --sw-bor:rgb(114, 229, 255);
+            --li-col-st:rgb(101, 168, 255);
+            --li-col-en:rgb(0, 106, 255);
             position: relative;
             width: 100px;
             height: 50px;
-            background-image: linear-gradient(to bottom,rgb(101, 168, 255),rgb(0, 106, 255));
+            background-image: linear-gradient(to bottom,var(--li-col-st),var(--li-col-en));
             border-radius: 25px;
             top:250px;
             left:40%;
-            border: 1px solid rgb(114, 229, 255);
+            border: 1px solid var(--sw-bor);
             transition-duration:1s ;
         }
         .switch:has(.btn:checked)::before{
@@ -201,6 +223,7 @@
             opacity: 0;
             transition-duration: 0.3s;
         }
+        /* sun .s4 + .s4:be*/
         .s4{
             content: "";
             width: 50px;
@@ -230,6 +253,7 @@
             z-index: 4;
             opacity:0;
         }
+
         .btn:checked ~ .icons .s4{
             opacity: 1;
         }
